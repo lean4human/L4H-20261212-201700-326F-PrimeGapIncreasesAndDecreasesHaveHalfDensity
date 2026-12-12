@@ -24,6 +24,30 @@
           "value": "这一命题精确刻画了相邻两个素数间隔按两种顺序比较时的极限频率。"
         }
       },
+      "review": {
+        "boundary_cases": "The indexing starts at the prime two. The empty prefix at cutoff zero has no effect on convergence at infinity. Every tie belongs to both weak comparison sets.",
+        "correspondence": {
+          "conclusion": "The later gap is at least the earlier gap on a set of natural density one half. The later gap is at most the earlier gap on a set of natural density one half.",
+          "correspondence": "The first Lean conjunct uses the reversed notation for greater than or equal to. The second writes less than or equal to with the later gap on the left. Each Tendsto assertion sets the same real limit.",
+          "definitions": "The function gap takes the difference between successive primes. The function frequency counts selected indices below a cutoff and divides by that cutoff in the reals.",
+          "hypotheses": "Both clauses use the increasing sequence of all primes and every natural index. The definition of density requires convergence, which each clause asserts.",
+          "reviewer": "site-review-PNMonP6DY-d5DuRbUQpiTbEr-h1qYWJVraeAMgHuggk",
+          "scope": "The two limits cover the density portion of Problem 3. The same page separately conjectures infinitely many ties and asks about runs of three strictly monotone gaps.",
+          "source_statement": "Part A, Problem 3 on printed page 292 of Erdős's 1957 paper assigns density one half to the indices where the next gap is at least the current gap and to the indices where it is at most the current gap."
+        },
+        "dependencies": "The target imports Mathlib and uses its prime enumeration, finite cardinalities of sets, and filter limits. The two Erdős 218 variants in FormalConjectures/ErdosProblems/218.lean at commit 9bc65daced6ad17f08f3fada894af359ce75c38b state the same limits using HasDensity.",
+        "domains": "The primes, gap values, indices, and cutoffs are natural numbers. The frequencies and their limits are real numbers.",
+        "evidence": {
+          "audit_sha256": "a462fd3e8f818bd8880442f9de99b209f964640f2b1243d14ce93e4ca6885b38",
+          "owner_pull_request": 1,
+          "proposal_sha256": "faa51d1907be8f5e746fc46c3e68e8ba4a575729965dddab6378e2fbb401d33a"
+        },
+        "nonvacuity": "The adjacent gaps one and two give a strict increase. The gaps two and two between three, five, and seven give a tie. The gaps four and two between seven, eleven, and thirteen give a strict decrease.",
+        "preparer": "site-publication-5dc43778f2a6a482e5b412a48e0d603b01a5cfd9",
+        "reviewer": "site-review-PNMonP6DY-d5DuRbUQpiTbEr-h1qYWJVraeAMgHuggk",
+        "source_sha256": "fed502cde3e964af8e2901b1e700cd4324be0fe49defd80cdba4169ea8faae99",
+        "target_digest": "91e327cada9d5715c0a7e55956617dfc637a443e8597adbe1f3f95f6045e14d1"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "5dc43778f2a6a482e5b412a48e0d603b01a5cfd9",
         "sha256": "fed502cde3e964af8e2901b1e700cd4324be0fe49defd80cdba4169ea8faae99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91e327cada9d5715c0a7e55956617dfc637a443e8597adbe1f3f95f6045e14d1"
     }
   }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero gives the difference between three and two. Shifting from one-based indexing changes prefix counts by at most a bounded amount.",
+      "clause": "prime-gaps",
+      "conclusion": "The Lean function supplies the successive prime gaps used in both comparisons.",
+      "definitions": "Nat.nth Nat.Prime enumerates primes in increasing order from two. The function subtracts the current prime from its successor.",
+      "dependencies": "Mathlib supplies Nat.Prime and Nat.nth. The pinned Formal Conjectures definition primeGap uses the same two indices and subtraction.",
+      "hypotheses": "The prime at the next index is larger, so subtraction in the natural numbers gives the ordinary positive difference.",
+      "nonvacuity": "The primes two, three, and five already give two successive positive gaps.",
+      "quantifiers": "The definition applies to every natural index, including zero.",
+      "scope_and_credit": "Erdős defines this gap at the start of Problem 3 on printed page 292.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prefix at zero is empty and Lean gives the quotient value zero there. A single cutoff has no effect on the limit at infinity.",
+      "clause": "natural-density",
+      "conclusion": "The quotient is the fraction of the first N indices in the chosen set. Its real limit is the natural density of that set.",
+      "definitions": "Set.Iio N selects the indices strictly below N. The numerator counts the selected indices in that finite prefix.",
+      "dependencies": "Mathlib supplies Set.ncard, Filter.atTop, and nhds. The pinned HasDensity definition relative to all natural numbers uses the same numerator and a denominator counting the N indices below the cutoff.",
+      "hypotheses": "Every positive cutoff gives a nonzero real denominator. The comparison clauses assert existence of the limits.",
+      "nonvacuity": "The set of all indices gives fraction one at every positive cutoff. The empty set gives fraction zero.",
+      "quantifiers": "The fraction is defined for each set of natural indices and each natural cutoff. Both conclusions take the cutoff to infinity.",
+      "scope_and_credit": "The conjecture counts indices. Erdős and Rényi's 1950 Theorem 2 proof bounds ties up to a prime cutoff by a constant times the cutoff divided by its logarithm to the three-halves power. Dividing by the prime count gives a proportion tending to zero by the prime number theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two gaps of sizes one and two give a strict increase in this set. The equal gaps between three, five, and seven also belong to this set.",
+      "clause": "nondecreasing-pairs",
+      "conclusion": "The first conjunct asserts that the real frequency tends to one half, as required for the first set on page 292.",
+      "definitions": "The first conjunct selects indices where the earlier gap is less than or equal to the later gap.",
+      "dependencies": "The target uses the shared gap and frequency functions. The fixed declaration Erdos218.erdos_218.variants.le gives the corresponding HasDensity statement.",
+      "hypotheses": "Both gaps come from the same sequence of primes. The comparison allows equality at any index.",
+      "nonvacuity": "The gaps four and two between seven, eleven, and thirteen give an index outside this set. Checking the first few pairs leaves the limit undecided.",
+      "quantifiers": "The set tests every natural index. Its relative frequency must converge as the natural cutoff tends to infinity.",
+      "scope_and_credit": "Erdős's 1955 notes use strict increase. His 1957 text includes ties. Banks's 2023 ratio conjecture specializes at threshold one to the later gap being at least the earlier gap, and he supports it with a heuristic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The gaps four and two between seven, eleven, and thirteen give a strict decrease in this set. The equal gaps between three, five, and seven also belong to this set.",
+      "clause": "nonincreasing-pairs",
+      "conclusion": "The second conjunct asserts that the real frequency tends to one half, as required for the second set on page 292.",
+      "definitions": "The second conjunct selects indices where the later gap is less than or equal to the earlier gap.",
+      "dependencies": "The target uses the shared gap and frequency functions. The fixed declaration Erdos218.erdos_218.variants.ge gives the corresponding HasDensity statement.",
+      "hypotheses": "Both gaps come from the same sequence of primes. The comparison allows equality at any index.",
+      "nonvacuity": "The first two gaps of sizes one and two give an index outside this set. A positive density claim for some decreases would leave the asserted limit undetermined.",
+      "quantifiers": "The set tests every natural index. Its relative frequency must converge as the natural cutoff tends to infinity.",
+      "scope_and_credit": "Erdős's second comparison on page 292 includes ties. The complement of the first weak comparison consists of strict decreases. The zero density of ties established using Erdős and Rényi's bound makes the weak and strict decrease limits equivalent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "faa51d1907be8f5e746fc46c3e68e8ba4a575729965dddab6378e2fbb401d33a",
+  "repository": "lean4human/L4H-20261212-201700-326F-PrimeGapIncreasesAndDecreasesHaveHalfDensity",
+  "reviewer_operation": "site-review-PNMonP6DY-d5DuRbUQpiTbEr-h1qYWJVraeAMgHuggk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The scan of printed page 292 shows both weak inequality signs in the opening conjecture of Part A, Problem 3. The word respectively assigns density one half to each set. The frozen English and Chinese statements preserve both sets and the shared value. The Lean conjunction asserts both limits over all prime indices. At every positive cutoff the two weak fractions sum to one plus the tie fraction. Their common limit of one half therefore forces the tie fraction to tend to zero. Each strict fraction is the corresponding weak fraction minus the tie fraction. Thus the two strict comparison sets would also have density one half. Erdős states an additional infinitude conjecture for ties, which can hold even with zero tie density. The later questions about three strictly monotone gaps concern a different event.",
+  "source_digest": "fed502cde3e964af8e2901b1e700cd4324be0fe49defd80cdba4169ea8faae99",
+  "target_id": "proposition"
+}
