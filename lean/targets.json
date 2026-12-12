@@ -31,8 +31,8 @@
         "locator": "Part A, Problem 3, printed page 292, the two density clauses of the conjecture.",
         "path": "README.md",
         "prior_credit": "Erdős proposed the density conjecture. Erdős and Rényi proved that ties have density zero. Banks gave a heuristic for a stronger ratio distribution.",
-        "revision": "200e83f5cd26ae6e4d5b427896f2f6d9d9145fc6",
-        "sha256": "5d6c267f9581aab8f8694c05334343056b02e7a6da9225c9227f571b47c8f981"
+        "revision": "5dc43778f2a6a482e5b412a48e0d603b01a5cfd9",
+        "sha256": "fed502cde3e964af8e2901b1e700cd4324be0fe49defd80cdba4169ea8faae99"
       },
       "state": "preparing",
       "target_digest": "91e327cada9d5715c0a7e55956617dfc637a443e8597adbe1f3f95f6045e14d1"
